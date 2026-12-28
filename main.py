@@ -1,8 +1,11 @@
 import turtle
 import math 
+from itertools import cycle
 
-rules = iter([(1, 5, 255), (0, 5, 0), (2, 5, 255), (1, 5, 0), (0, 5, 255), (2, 5, 0)])
+# Or use iter() for finite pattern
+rules = cycle([(1, 5, 255), (0, 5, 0), (2, 5, 255), (1, 5, 0), (0, 5, 255), (2, 5, 0)])
 
+# Set global rules
 turtle.setworldcoordinates(-1500, -1500, 1500, 1500)
 turtle.colormode(255)
 turtle.bgcolor(0, 0, 0)
@@ -20,6 +23,7 @@ def create_circle(i, fwd, rules, colour):
         elif colour[rule[0]] > rule[2]:
             colour[rule[0]] -= rule[1]
 
+        # Oscillate rotation between -3° and 7° every 60 iterations
         angle = 2 + 5 * math.sin(2 * math.pi * i / 60)
 
         turtle.pencolor(colour)
