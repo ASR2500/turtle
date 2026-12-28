@@ -11,17 +11,16 @@ turtle.colormode(255)
 turtle.bgcolor(0, 0, 0)
 turtle.speed(0)
 turtle.pensize(1)
-turtle.circle(150)
 
 
 def create_circle(i, fwd, rules, colour):
-    rule = next(rules)
-    while colour[rule[0]] != rule[2]:
+    channel, interval, target = next(rules)
+    while colour[channel] != target:
         
-        if colour[rule[0]] < rule[2]:
-            colour[rule[0]] += rule[1]
-        elif colour[rule[0]] > rule[2]:
-            colour[rule[0]] -= rule[1]
+        if colour[channel] < target:
+            colour[channel] += interval
+        elif colour[channel] > target:
+            colour[channel] -= interval
 
         # Oscillate rotation between -3° and 7° every 60 iterations
         angle = 2 + 5 * math.sin(2 * math.pi * i / 60)
